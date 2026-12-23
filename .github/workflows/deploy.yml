@@ -26,13 +26,20 @@ jobs:
       - run: npm ci
       # Só publica se todos os testes (unitários e BDD) passarem.
       - run: npm test
-      - run: npm run build
+      - name: Build (com login do casal via Supabase)
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-          # Configure em Settings → Secrets and variables → Actions → Variables.
+          # Settings → Secrets and variables → Actions (aceita Variables ou Secrets).
           # A chave publishable é pública por natureza; os dados são protegidos pelo RLS.
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          # Sem estas variáveis o app sairia em modo local, sem login: melhor não publicar.
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            echo "::error::Faltam VITE_SUPABASE_URL e/ou VITE_SUPABASE_ANON_KEY em Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          npm run build
       # O Pages não conhece as rotas do app: o 404 devolve o próprio app (F5 em /diario funciona).
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v4
