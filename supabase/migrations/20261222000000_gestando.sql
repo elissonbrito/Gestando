@@ -30,6 +30,11 @@ alter table public.gestando_pregnancies enable row level security;
 alter table public.gestando_members enable row level security;
 alter table public.gestando_docs enable row level security;
 
+-- Projetos novos do Supabase não expõem tabelas à API automaticamente: concede só o necessário.
+revoke all on public.gestando_pregnancies, public.gestando_members, public.gestando_docs from anon;
+grant select on public.gestando_pregnancies, public.gestando_members to authenticated;
+grant select, insert, update, delete on public.gestando_docs to authenticated;
+
 create or replace function public.gestando_is_member(p_pregnancy uuid)
 returns boolean
 language sql stable security definer set search_path = ''
