@@ -19,6 +19,11 @@ export function ListsIndex() {
             </Link>
           );
         })}
+        <Link to="/enxoval" className="tile">
+          <span className="tile-emoji">🧸</span>
+          Enxoval completo
+          <small>Essencial, opcional e luxo</small>
+        </Link>
       </div>
     </>
   );

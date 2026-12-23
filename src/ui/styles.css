@@ -143,7 +143,7 @@ a { color: var(--primary); }
   padding: 0;
   max-width: 560px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
 }
 .tabbar a {
   display: flex;
@@ -430,3 +430,32 @@ select:focus { border-color: var(--primary); outline: none; }
   .card { box-shadow: none; break-inside: avoid; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------- Enxoval ---------- */
+.tag.essencial { background: var(--sage-soft); color: var(--sage); }
+.tag.opcional { background: var(--lavender-soft); color: var(--lavender); }
+.tag.luxo { background: var(--sun-soft); color: #a7731a; }
+.layette-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.layette-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.layette-stat.essencial { background: var(--sage-soft); }
+.layette-stat.opcional { background: var(--lavender-soft); }
+.layette-stat.luxo { background: var(--sun-soft); }
+.layette-item { display: flex; flex-direction: column; gap: 4px; }
+.layette-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.check.done .layette-item, .check.done .layette-item span { text-decoration: none; }
+.check.done .layette-item > span:first-child { text-decoration: line-through; }
+.safe-sleep { margin: 8px 0 12px; border-color: var(--danger-soft); }
+.safe-sleep ul { margin: 6px 0; padding-left: 20px; }
+.progress.on-card { background: var(--line); margin-top: 0; }
+.chips.tier-filter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.chips.tier-filter .chip { padding: 8px 4px; font-size: 0.85rem; text-align: center; }

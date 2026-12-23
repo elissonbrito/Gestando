@@ -3,6 +3,7 @@ import { assessBloodPressure, assessSymptoms, mostUrgent, type BloodPressure } f
 import { gestationalAgeOn } from '@/domain/pregnancy/gestationalAge';
 import { isValidIsoDate } from '@/domain/shared/localDate';
 import { CHECKLISTS } from '@/content/checklists';
+import { LAYETTE_LIST_ID } from '@/content/layette';
 import {
   KEYS,
   type Appointment,
@@ -187,7 +188,7 @@ export class Gestando {
 
   async exportBackup(): Promise<Backup> {
     const docs: Record<string, unknown> = {};
-    const singleKeys = [KEYS.profile, KEYS.careDone, KEYS.contractions, ...CHECKLISTS.map((c) => KEYS.checklist(c.id))];
+    const singleKeys = [KEYS.profile, KEYS.careDone, KEYS.contractions, ...[...CHECKLISTS.map((c) => c.id), LAYETTE_LIST_ID].map(KEYS.checklist)];
     for (const key of singleKeys) {
       const value = await this.store.get(key);
       if (value !== undefined) docs[key] = value;

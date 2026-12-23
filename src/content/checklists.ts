@@ -111,30 +111,6 @@ export const CHECKLISTS: readonly ChecklistDefinition[] = [
       },
     ],
   },
-  {
-    id: 'enxoval',
-    title: 'Enxoval essencial',
-    emoji: '🧸',
-    intro: 'Bebês crescem rápido. Comece pelo essencial e evite exageros no tamanho RN.',
-    groups: [
-      {
-        title: 'Sono',
-        items: items('enxoval', ['Berço com colchão firme', 'Lençóis com elástico', 'Saco de dormir ou manta leve']),
-      },
-      {
-        title: 'Higiene',
-        items: items('enxoval', ['Banheira', 'Toalhas com capuz', 'Sabonete neutro', 'Trocador', 'Termômetro']),
-      },
-      {
-        title: 'Passeio',
-        items: items('enxoval', ['Bebê-conforto', 'Carrinho ou sling', 'Bolsa de bebê']),
-      },
-      {
-        title: 'Alimentação',
-        items: items('enxoval', ['Almofada de amamentação', 'Paninhos de boca', 'Contato de um banco de leite ou consultoria de amamentação']),
-      },
-    ],
-  },
 ];
 
 export function checklistById(id: string): ChecklistDefinition | undefined {

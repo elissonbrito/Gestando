@@ -5,6 +5,7 @@ const TABS = [
   { to: '/semanas', label: 'Semanas', icon: '🗓️' },
   { to: '/cuidados', label: 'Cuidados', icon: '🩺' },
   { to: '/diario', label: 'Diário', icon: '📔' },
+  { to: '/enxoval', label: 'Enxoval', icon: '🧸' },
   { to: '/mais', label: 'Mais', icon: '✨' },
 ];
 

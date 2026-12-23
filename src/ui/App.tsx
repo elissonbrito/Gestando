@@ -7,6 +7,7 @@ import { Contractions } from './pages/Contractions';
 import { Help } from './pages/Help';
 import { Journal } from './pages/Journal';
 import { Kicks } from './pages/Kicks';
+import { Layette } from './pages/Layette';
 import { ChecklistPage, ListsIndex } from './pages/Lists';
 import { More } from './pages/More';
 import { Onboarding } from './pages/Onboarding';
@@ -44,6 +45,7 @@ export function App() {
         <Route path="contracoes" element={<Contractions />} />
         <Route path="movimentos" element={<Kicks />} />
         <Route path="peso" element={<Weight />} />
+        <Route path="enxoval" element={<Layette />} />
         <Route path="listas" element={<ListsIndex />} />
         <Route path="listas/:id" element={<ChecklistPage />} />
         <Route path="relatorio" element={<Report />} />

@@ -69,7 +69,8 @@ Paridade com o Flo Premium, modo gravidez:
 | RF10 | Contador de movimentos (10 em 2 h) | Should | — | ✅ |
 | RF11 | Ganho de peso recomendado pelo IMC pré-gestacional | Should | — | ✅ |
 | RF12 | Agenda de consultas com periodicidade recomendada e dúvidas para levar | Should | — | ✅ |
-| RF13 | Listas: mala da maternidade, plano de parto, enxoval | Should | — | ✅ |
+| RF13 | Listas: mala da maternidade, plano de parto | Should | — | ✅ |
+| RF13a | Enxoval completo por categoria, em três níveis (essencial, opcional, luxo), com progresso por nível, filtro e orientações de segurança (SBP, Inmetro, CTB) | Should | features/enxoval.feature | ✅ |
 | RF14 | Relatório imprimível para a consulta (30 dias) | Should | Relatório médico (Premium) | ✅ |
 | RF15 | "Pode ou não pode": alimentação, remédios, atividades | Should | Guia "é seguro?" | ✅ |
 | RF16 | Suplementos, direitos da gestante e fontes | Should | Biblioteca | ✅ |

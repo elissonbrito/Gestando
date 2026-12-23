@@ -11,7 +11,8 @@ PWA em React + TypeScript, feito com **TDD, BDD e Clean Code**. É de uso pessoa
 - **Cuidados por fase**: exames, vacinas (incluindo dTpa e VSR), consultas, suplementos, "pode ou não pode", sinais de alerta, direitos
 - **Diário**: humor, sintomas (com dicas de alívio), peso, pressão, com **alertas automáticos**
 - **Ferramentas**: contrações (5-1-1), movimentos do bebê (10 em 2 h), ganho de peso pelo IMC
-- **Consultas**, **listas** (mala, plano de parto, enxoval) e **relatório imprimível** para o médico
+- **Enxoval completo** (móveis, cama, roupas, banho, troca, amamentação, passeio, segurança e saúde), separado em essencial, opcional e luxo, com orientações de sono seguro
+- **Consultas**, **listas** (mala, plano de parto) e **relatório imprimível** para o médico
 - **Botão "Preciso de ajuda"** com SAMU 192 e CVV 188
 - **Modo casal** na nuvem (Supabase) ou **modo local** (sem servidor)
 - Tema claro e escuro, funciona offline e pode ser instalado no celular
