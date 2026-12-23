@@ -50,7 +50,12 @@ export class CloudSession {
   }
 
   async signUp(email: string, password: string) {
-    const { data, error } = await this.client.auth.signUp({ email, password });
+    const { data, error } = await this.client.auth.signUp({
+      email,
+      password,
+      // O link de confirmação volta para onde o app está publicado (localhost ou GitHub Pages).
+      options: { emailRedirectTo: window.location.origin + import.meta.env.BASE_URL },
+    });
     if (error) throw new Error(friendly(error.message));
     return { needsConfirmation: !data.session };
   }

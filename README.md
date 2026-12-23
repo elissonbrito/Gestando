@@ -40,6 +40,16 @@ Sem configuração, os dados ficam só no aparelho. Para mãe e pai compartilhar
 
 Os dados ficam protegidos por Row Level Security: só os dois membros daquela gestação leem ou escrevem.
 
+## Publicar no GitHub Pages
+
+O workflow `.github/workflows/deploy.yml` testa, gera e publica o app a cada push na `main`.
+
+1. **Settings → Pages → Source:** escolha **GitHub Actions**.
+2. **Settings → Secrets and variables → Actions → Variables:** crie `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (use a chave *publishable*, nunca a secret).
+3. **Supabase → Authentication → URL Configuration:** Site URL `https://<usuário>.github.io/Gestando/` e, em Redirect URLs, esse endereço e `http://localhost:5173`.
+
+O caminho `/Gestando/` vem do nome do repositório (`BASE_PATH`); localmente o app continua na raiz.
+
 ## Estrutura
 
 ```
