@@ -4,13 +4,8 @@ import { COMMON_SYMPTOMS, MOODS, WARNING_SIGNS } from '@/content/care';
 import { formatDateLong } from '@/domain/shared/localDate';
 import { useData, useGestando } from '../app/context';
 import { MoonIllustration } from '../components/Illustrations';
+import { labelOf } from '../components/entryLabels';
 import { UrgencyBanner } from '../components/UrgencyBanner';
-
-const labelOf = (id: string) =>
-  COMMON_SYMPTOMS.find((s) => s.id === id)?.label ??
-  WARNING_SIGNS.find((s) => s.id === id)?.label ??
-  ({ 'pressao-alta': 'Pressão alta', 'pressao-muito-alta': 'Pressão muito alta' } as Record<string, string>)[id] ??
-  id;
 
 const toNumber = (s: string) => (s.trim() === '' ? undefined : Number(s.replace(',', '.')));
 

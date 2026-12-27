@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { checklistProgress } from '@/domain/checklist/checklist';
 import { CHECKLISTS, allItemIds, checklistById } from '@/content/checklists';
 import { useData, useGestando } from '../app/context';
+import { ExportPdfButton } from '../components/PrintBrand';
 
 export function ListsIndex() {
   const { data } = useData(async (a) => Object.fromEntries(await Promise.all(CHECKLISTS.map(async (c) => [c.id, await a.getChecklist(c.id)] as const))));
@@ -39,7 +40,7 @@ export function ChecklistPage() {
 
   return (
     <>
-      <Link to="/listas" className="small">← Listas</Link>
+      <Link to="/listas" className="small no-print">← Listas</Link>
       <h1>{list.emoji} {list.title}</h1>
       <p className="muted">{list.intro}</p>
       <div className="progress" role="progressbar" aria-label={`Progresso: ${p.done} de ${p.total}`} aria-valuenow={Math.round(p.ratio * 100)} aria-valuemin={0} aria-valuemax={100}>
@@ -65,9 +66,7 @@ export function ChecklistPage() {
         </section>
       ))}
       {list.id === 'plano-parto' && (
-        <button className="btn ghost block no-print" onClick={() => window.print()}>
-          🖨️ Imprimir para levar à consulta
-        </button>
+        <ExportPdfButton className="ghost" fileName="Gestando - Plano de parto" label="🖨️ Salvar em PDF para levar à consulta" />
       )}
     </>
   );

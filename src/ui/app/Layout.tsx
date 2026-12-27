@@ -1,4 +1,5 @@
 import { NavLink, Link, Outlet } from 'react-router-dom';
+import { PrintFooter, PrintHeader } from '../components/PrintBrand';
 
 const TABS = [
   { to: '/', label: 'Hoje', icon: '🌷', end: true },
@@ -21,9 +22,11 @@ export function Layout() {
             Preciso de ajuda
           </Link>
         </header>
+        <PrintHeader />
         <main>
           <Outlet />
         </main>
+        <PrintFooter />
       </div>
       <nav className="tabbar" aria-label="Navegação principal">
         <ul>
