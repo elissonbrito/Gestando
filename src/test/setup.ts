@@ -10,5 +10,5 @@ import { cleanup } from '@testing-library/react';
 afterEach(() => {
   if (expect.getState().testPath?.includes('/features/')) return;
   cleanup();
-  localStorage.clear();
+  globalThis.localStorage?.clear(); // ausente nos testes que rodam em ambiente node
 });

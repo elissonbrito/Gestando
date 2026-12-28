@@ -12,6 +12,8 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
+      // As fontes .ttf entram no cache para o PDF funcionar offline.
+      workbox: { globPatterns: ['**/*.{js,css,html,ttf}'] },
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
@@ -30,7 +32,15 @@ export default defineConfig({
       },
     }),
   ],
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // Opcionais do jsPDF (HTML/SVG → PDF) que não usamos: fora do pacote.
+      ...Object.fromEntries(
+        ['html2canvas', 'dompurify', 'canvg'].map((d) => [d, fileURLToPath(new URL('./src/infrastructure/pdf/unusedDependency.ts', import.meta.url))]),
+      ),
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',

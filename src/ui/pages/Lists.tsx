@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
 import { checklistProgress } from '@/domain/checklist/checklist';
 import { CHECKLISTS, allItemIds, checklistById } from '@/content/checklists';
+import { formatDateBr } from '@/domain/shared/localDate';
 import { useData, useGestando } from '../app/context';
-import { ExportPdfButton } from '../components/PrintBrand';
+import { ExportPdfButton } from '../components/ExportPdfButton';
 
 export function ListsIndex() {
   const { data } = useData(async (a) => Object.fromEntries(await Promise.all(CHECKLISTS.map(async (c) => [c.id, await a.getChecklist(c.id)] as const))));
@@ -32,7 +33,7 @@ export function ListsIndex() {
 
 export function ChecklistPage() {
   const { id = '' } = useParams();
-  const { app } = useGestando();
+  const { app, clock } = useGestando();
   const list = checklistById(id);
   const { data: done } = useData((a) => a.getChecklist(id));
   if (!list) return <p>Lista não encontrada.</p>;
@@ -66,7 +67,19 @@ export function ChecklistPage() {
         </section>
       ))}
       {list.id === 'plano-parto' && (
-        <ExportPdfButton className="ghost" fileName="Gestando - Plano de parto" label="🖨️ Salvar em PDF para levar à consulta" />
+        <ExportPdfButton
+          className="ghost"
+          content={{
+            fileName: `Gestando - ${list.title}`,
+            title: list.title,
+            generatedOn: formatDateBr(clock.today()),
+            intro: [{ type: 'text', text: list.intro, muted: true }],
+            sections: list.groups.map((g) => ({
+              title: g.title,
+              blocks: [{ type: 'checks', items: g.items.map((i) => ({ label: i.label, checked: done?.includes(i.id) ?? false })) }],
+            })),
+          }}
+        />
       )}
     </>
   );

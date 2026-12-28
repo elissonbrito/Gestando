@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { formatDateBr } from '@/domain/shared/localDate';
 import { useGestando } from '../app/context';
 
@@ -39,29 +38,6 @@ export function PrintFooter() {
       <span>
         Gestando · Desenvolvido por <strong>{DEVELOPER}</strong>
       </span>
-    </div>
-  );
-}
-
-/**
- * Botão que gera o PDF pela impressão do navegador. O título da página vira o
- * nome sugerido do arquivo, por isso é trocado enquanto a tela está aberta.
- */
-export function ExportPdfButton({ fileName, label, className = '' }: { fileName: string; label: string; className?: string }) {
-  useEffect(() => {
-    const previous = document.title;
-    document.title = fileName;
-    return () => {
-      document.title = previous;
-    };
-  }, [fileName]);
-
-  return (
-    <div className="no-print" style={{ marginBottom: 16 }}>
-      <button className={`btn block ${className}`} onClick={() => window.print()}>
-        {label}
-      </button>
-      <p className="hint center">Na janela que abrir, escolha “Salvar como PDF”.</p>
     </div>
   );
 }
